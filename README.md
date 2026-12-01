@@ -17,7 +17,9 @@ devoluciones y proponer estrategias para maximizar los ingresos netos.
   justificada de nulos, normalización de strings, parseo de fechas, conversión de precios
   y detección de outliers con IQR y Z-score. Dataset limpio en
   `data/processed/ecommerce_retail_limpio.csv` y ficha técnica en `reports/ficha_tecnica_calidad.md`.
-- **Hito 2 — pendiente.** EDA, estadística descriptiva y diagnóstico.
+- **Hito 2 — completo.** EDA en `03_eda.ipynb`: estadística univariada, histogramas con KDE,
+  boxplots segmentados, scatter plots, correlación de Pearson con diagnóstico de causalidad y
+  hallazgos de negocio en `reports/hallazgos_eda.md`. Gráficos en `assets/graficos/`.
 - **Hito 3 — pendiente.** Tablero en Streamlit (`app.py`), propuesta estratégica e informe final.
 
 ## Ejecutar la auditoría con el entorno existente
@@ -28,6 +30,7 @@ Desde la raíz del repositorio, donde está este README:
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m src.audit
 .\.venv\Scripts\python.exe -m src.cleaning
+.\.venv\Scripts\python.exe -m src.eda
 .\.venv\Scripts\python.exe -m notebook
 ```
 
@@ -50,6 +53,10 @@ En Linux/macOS, utilizar `python` con el entorno ya activado.
   `reports/registro_transformaciones.csv` y `reports/outliers_resumen.csv`.
 - `tests/test_cleaning.py`: unicidad de la clave, ausencia de nulos, tipos, coherencia
   producto–categoría, conciliación de montos, marcado de negativos y outliers.
+- `src/eda.py`: estadística descriptiva, η² y V de Cramér con pruebas de permutación,
+  ingreso neto por estado y generación de `reports/hallazgos_eda.md` y tablas `reports/eda_*.csv`.
+  Requiere el dataset limpio (`python -m src.cleaning`).
+- `tests/test_eda.py`: cálculos estadísticos, separación de ingresos y hallazgos.
 
 La ejecución regenera únicamente los informes. El notebook comprueba el SHA-256
 del archivo antes y después y la igualdad del DataFrame original. Los conteos se
@@ -75,16 +82,16 @@ clickbuy-retail-analytics/
 │   │   └── .gitkeep
 │   └── processed/        # Datos derivados de futuros procesos
 │       └── .gitkeep
-├── notebooks/            # 01_ingesta_auditoria.ipynb y 02_preparacion_datos.ipynb
+├── notebooks/            # 01_ingesta_auditoria, 02_preparacion_datos y 03_eda
 │   └── .gitkeep
-├── src/                  # ingestion.py, audit.py y cleaning.py
+├── src/                  # ingestion.py, audit.py, cleaning.py y eda.py
 │   └── .gitkeep
 ├── assets/
 │   └── graficos/          # Visualizaciones exportadas
 │       └── .gitkeep
 ├── reports/              # Consigna, diccionario, auditoría y ficha técnica (.md/.csv)
 │   └── .gitkeep
-├── tests/                # test_ingestion.py y test_cleaning.py
+├── tests/                # test_ingestion.py, test_cleaning.py y test_eda.py
 │   └── .gitkeep
 ├── .venv/                # Entorno local; excluido de Git
 ├── app.py
