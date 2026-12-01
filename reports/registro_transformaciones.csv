@@ -1,0 +1,20 @@
+paso,etapa,variable,accion,filas_afectadas,justificacion
+1,Normalización de strings,ID_Transaccion,"Unicode NFC, trim y espacios internos colapsados",0,Evita que variantes tipográficas fragmenten grupos y claves.
+2,Normalización de strings,ID_Cliente,"Unicode NFC, trim y espacios internos colapsados",0,Evita que variantes tipográficas fragmenten grupos y claves.
+3,Normalización de strings,Categoria,"Unicode NFC, trim y espacios internos colapsados",0,Evita que variantes tipográficas fragmenten grupos y claves.
+4,Normalización de strings,Producto,"Unicode NFC, trim y espacios internos colapsados",0,Evita que variantes tipográficas fragmenten grupos y claves.
+5,Normalización de strings,Metodo_Pago,"Unicode NFC, trim y espacios internos colapsados",0,Evita que variantes tipográficas fragmenten grupos y claves.
+6,Normalización de strings,Canal_Venta,"Unicode NFC, trim y espacios internos colapsados",0,Evita que variantes tipográficas fragmenten grupos y claves.
+7,Normalización de strings,Estado_Pedido,"Unicode NFC, trim y espacios internos colapsados",0,Evita que variantes tipográficas fragmenten grupos y claves.
+8,Deduplicación,Todas,Eliminación de copias exactas (se conserva la primera),40,Las filas idénticas duplican ventas e inflan el ticket promedio.
+9,Deduplicación,ID_Transaccion,Eliminación de repeticiones de la clave primaria,0,La clave debe ser única; no había versiones contradictorias.
+10,Parseo de fechas,Fecha,AAAA-MM-DD y DD/MM/AAAA a datetime64,134,Formatos mezclados impiden ordenar y agrupar por período; se adopta DD/MM por el patrón observado (días > 12).
+11,Conversión de tipos,Precio_Unitario,Quitar '$' y convertir texto a float,58,El símbolo vuelve textual la columna y bloquea cualquier cálculo; se asume USD como el total.
+12,Imputación de nulos,Categoria,Moda de la categoría dentro del mismo Producto,80,"Variable categórica (no admite media/mediana). 25 de 25 productos tienen una única categoría observada, por lo que la moda condicional reconstruye el valor."
+13,Imputación de nulos,Descuento_Pct,Moda global (0.00),100,Variable discreta de 5 niveles. Media (0.0997) y mediana (0.10) generan valores que no concilian con el monto. El descuento implícito coincide con la moda en 100 de 100 filas.
+14,Validación,Monto_Total_USD,Conciliación precio × cantidad × (1 − descuento) ≤ USD 0.01,0,Comprueba que las conversiones e imputaciones son coherentes con el total registrado.
+15,Variables derivadas,"Anio_Mes, Monto_Bruto_USD, Descuento_USD",Columnas calculadas para el EDA,2000,Facilitan el análisis temporal y del efecto del descuento sin alterar las variables originales.
+16,Marcado,Cantidad,Flag_Cantidad_Negativa (se conservan las filas),26,Montos negativos coherentes con la cantidad: posibles reversiones. Se aíslan para el cálculo de ingresos netos.
+17,Outliers,Precio_Unitario,Marcado IQR (k=1.5) y Z-score (|z|>3),48,Se marcan y no se eliminan: son importes posibles (precio alto × varias unidades o reversiones).
+18,Outliers,Cantidad,Marcado IQR (k=1.5) y Z-score (|z|>3),151,Se marcan y no se eliminan: son importes posibles (precio alto × varias unidades o reversiones).
+19,Outliers,Monto_Total_USD,Marcado IQR (k=1.5) y Z-score (|z|>3),128,Se marcan y no se eliminan: son importes posibles (precio alto × varias unidades o reversiones).
