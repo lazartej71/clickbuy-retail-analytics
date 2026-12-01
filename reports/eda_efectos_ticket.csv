@@ -1,0 +1,5 @@
+variable,grupos,eta2,p_valor_perm,lectura
+Categoria,5,0.4783,0.0005,efecto grande
+Canal_Venta,3,0.0003,0.7321,sin evidencia de efecto
+Metodo_Pago,4,0.0026,0.1644,sin evidencia de efecto
+Descuento_Pct,5,0.0089,0.002,efecto pequeño
