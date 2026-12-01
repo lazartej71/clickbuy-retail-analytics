@@ -1,0 +1,4 @@
+variable,limite_inferior_iqr,limite_superior_iqr,outliers_iqr,outliers_z,minimo,maximo
+Precio_Unitario,-280.42,641.23,48,0,31.62,673.85
+Cantidad,-0.5,3.5,151,37,-1.0,5.0
+Monto_Total_USD,-368.22,828.57,128,46,-605.7,2943.27
