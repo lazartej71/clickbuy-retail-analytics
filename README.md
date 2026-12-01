@@ -12,10 +12,40 @@ devoluciones y proponer estrategias para maximizar los ingresos netos.
 
 ## Estado del proyecto
 
-Etapa 1: inicialización de la arquitectura y del entorno de desarrollo.
-Todavía no se implementaron limpieza de datos, análisis ni dashboard. No se
-incluyen datos ficticios ni se modifica el dataset original. `app.py` contiene
-solo la documentación del futuro punto de entrada.
+Etapa 2: ingesta y auditoría inicial implementadas sobre el dataset oficial.
+Se validan estructura y UTF-8 y se documentan anomalías sin eliminar duplicados,
+imputar nulos ni transformar permanentemente los datos. La preparación del Hito 1
+de la consigna queda pendiente. `app.py` sigue reservado para una etapa posterior.
+
+## Ejecutar la auditoría con el entorno existente
+
+Desde la raíz del repositorio, donde está este README:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m src.audit
+.\.venv\Scripts\python.exe -m notebook
+```
+
+Abrir `notebooks/01_ingesta_auditoria.ipynb`, seleccionar el intérprete de `.venv`
+y ejecutar todas las celdas. El notebook funciona desde la raíz o `notebooks/`.
+En Linux/macOS, utilizar `python` con el entorno ya activado.
+
+- Fuente exclusiva: `data/raw/unidad6-grupo1-ecommerce-retail.csv`.
+- Consigna: `reports/E-Commerce y Retail.pdf`; se utiliza `pypdf` para su lectura.
+- `src/ingestion.py`: existencia, UTF-8 estricto, encabezado exacto y ancho de filas.
+  Conserva anomalías de negocio y solo interpreta campos vacíos como nulos.
+- `src/audit.py`: controles reutilizables y generación de informes; las conversiones
+  son auxiliares y no reemplazan los datos originales.
+- `reports/diccionario_datos.md`: tipos actuales, esquema propuesto y calidad por variable.
+- `reports/auditoria_inicial.md` y `.csv`: resultados, matriz de controles e hipótesis.
+- `tests/test_ingestion.py`: carga, errores de archivo/estructura/codificación,
+  independencia del directorio de ejecución e integridad del dataset.
+
+La ejecución regenera únicamente los informes. El notebook comprueba el SHA-256
+del archivo antes y después y la igualdad del DataFrame original. Los conteos se
+calculan sobre todas las filas, incluyendo duplicados; los controles pueden solaparse.
+Las pruebas negativas usan copias temporales del archivo oficial, no nuevas fuentes de análisis.
 
 ## Tecnologías
 
@@ -36,16 +66,16 @@ clickbuy-retail-analytics/
 │   │   └── .gitkeep
 │   └── processed/        # Datos derivados de futuros procesos
 │       └── .gitkeep
-├── notebooks/            # Exploración y análisis documentado
+├── notebooks/            # 01_ingesta_auditoria.ipynb (ejecutado)
 │   └── .gitkeep
-├── src/                  # Módulos reutilizables de Python
+├── src/                  # ingestion.py y audit.py
 │   └── .gitkeep
 ├── assets/
 │   └── graficos/          # Visualizaciones exportadas
 │       └── .gitkeep
-├── reports/              # Informes y conclusiones
+├── reports/              # Consigna, diccionario y auditoría (.md/.csv)
 │   └── .gitkeep
-├── tests/                # Pruebas de los futuros módulos
+├── tests/                # test_ingestion.py
 │   └── .gitkeep
 ├── .venv/                # Entorno local; excluido de Git
 ├── app.py
@@ -113,6 +143,6 @@ editor, seleccionar el intérprete de `.venv`. El dashboard aún no está dispon
   requiere revisar previamente su contenido y autorización.
 - Actualizar las versiones y el archivo completo de dependencias de manera
   deliberada, comprobando compatibilidad con `python -m pip check`.
-- Agregar pruebas en `tests/` cuando exista lógica que validar. En esta etapa
-  no hay pruebas funcionales porque aún no hay funcionalidades implementadas.
+- Mantener las pruebas de ingesta y auditoría en `tests/` y ampliarlas cuando
+  se implemente la preparación de datos.
 - Realizar commits y push únicamente con autorización de los integrantes.

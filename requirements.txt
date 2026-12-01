@@ -12,3 +12,5 @@ plotly==7.2.0
 streamlit==1.67.0
 # Pruebas para las próximas etapas
 pytest==9.2.0
+# Lectura de la consigna oficial en PDF
+pypdf==7.2.0

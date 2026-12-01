@@ -1,0 +1,35 @@
+control,variables,descripcion,filas_afectadas,base_filas,porcentaje,naturaleza,impacto,propuesta
+nulos_ID_Transaccion,ID_Transaccion,Campos vacíos interpretados como nulos,0,2040,0.0,Comprobado,Sesgo o exclusión en agregaciones,Investigar origen; no imputar automáticamente
+nulos_Fecha,Fecha,Campos vacíos interpretados como nulos,0,2040,0.0,Comprobado,Sesgo o exclusión en agregaciones,Investigar origen; no imputar automáticamente
+nulos_ID_Cliente,ID_Cliente,Campos vacíos interpretados como nulos,0,2040,0.0,Comprobado,Sesgo o exclusión en agregaciones,Investigar origen; no imputar automáticamente
+nulos_Categoria,Categoria,Campos vacíos interpretados como nulos,80,2040,3.9216,Comprobado,Sesgo o exclusión en agregaciones,Investigar origen; no imputar automáticamente
+nulos_Producto,Producto,Campos vacíos interpretados como nulos,0,2040,0.0,Comprobado,Sesgo o exclusión en agregaciones,Investigar origen; no imputar automáticamente
+nulos_Precio_Unitario,Precio_Unitario,Campos vacíos interpretados como nulos,0,2040,0.0,Comprobado,Sesgo o exclusión en agregaciones,Investigar origen; no imputar automáticamente
+nulos_Cantidad,Cantidad,Campos vacíos interpretados como nulos,0,2040,0.0,Comprobado,Sesgo o exclusión en agregaciones,Investigar origen; no imputar automáticamente
+nulos_Descuento_Pct,Descuento_Pct,Campos vacíos interpretados como nulos,100,2040,4.902,Comprobado,Sesgo o exclusión en agregaciones,Investigar origen; no imputar automáticamente
+nulos_Monto_Total_USD,Monto_Total_USD,Campos vacíos interpretados como nulos,0,2040,0.0,Comprobado,Sesgo o exclusión en agregaciones,Investigar origen; no imputar automáticamente
+nulos_Metodo_Pago,Metodo_Pago,Campos vacíos interpretados como nulos,0,2040,0.0,Comprobado,Sesgo o exclusión en agregaciones,Investigar origen; no imputar automáticamente
+nulos_Canal_Venta,Canal_Venta,Campos vacíos interpretados como nulos,0,2040,0.0,Comprobado,Sesgo o exclusión en agregaciones,Investigar origen; no imputar automáticamente
+nulos_Estado_Pedido,Estado_Pedido,Campos vacíos interpretados como nulos,0,2040,0.0,Comprobado,Sesgo o exclusión en agregaciones,Investigar origen; no imputar automáticamente
+duplicados_completos_excedentes,Todas,Copias adicionales después de la primera fila idéntica,40,2040,1.9608,Comprobado,Sobreconteo de ventas,Deduplicar con trazabilidad en la siguiente etapa
+duplicados_clave_excedentes,ID_Transaccion,Repeticiones adicionales de la clave candidata,40,2040,1.9608,Comprobado,Clave no única,Validar granularidad transaccional y regla de conservación
+duplicados_clave_contradictorios,ID_Transaccion y atributos,Filas de claves repetidas con algún atributo distinto (nulo incluido),0,2040,0.0,Comprobado,Ambigüedad al consolidar transacciones,Investigar contra la fuente antes de elegir una versión
+fechas_formato_dmy,Fecha,Formato DD/MM/AAAA coexistente con AAAA-MM-DD,138,2040,6.7647,Comprobado,Agrupación temporal incorrecta si se parsea un solo formato,Parsear ambos formatos explícitamente en una copia
+fechas_invalidas,Fecha,No interpretables en los dos formatos explícitos,0,2040,0.0,Comprobado,Pérdida de información temporal,Consultar fuente; no adivinar fechas
+fechas_dmy_ambiguas,Fecha,Día <=12 y distinto del mes: ambiguas con una lectura MM/DD,39,2040,1.9118,Riesgo de interpretación,Intercambio de día y mes,Confirmar convención DD/MM con el docente
+precios_simbolo,Precio_Unitario,Precios con símbolo monetario,58,2040,2.8431,Comprobado,Columna textual; no apta para cálculo directo,Confirmar moneda y normalizar en la etapa de preparación
+precios_no_interpretables,Precio_Unitario,No interpretables con punto decimal y '$' opcional,0,2040,0.0,Comprobado,Cálculos incompletos,Revisar representación sin conversiones silenciosas
+precios_no_positivos,Precio_Unitario,Precio cero o negativo,0,2040,0.0,Comprobado,Distorsión de ingresos,Validar contra fuente
+cantidades_no_numericas,Cantidad,Cantidad no interpretable,0,2040,0.0,Comprobado,Unidades no calculables,Revisar origen
+cantidades_negativas,Cantidad,Cantidad menor que cero,27,2040,1.3235,Comprobado; significado pendiente,Puede representar reversión o error,Cruzar con estado y validar política de signos
+cantidades_cero,Cantidad,Cantidad igual a cero,0,2040,0.0,Comprobado,Transacción sin unidades,Revisar regla de negocio
+cantidades_no_enteras,Cantidad,Cantidad fraccionaria,0,2040,0.0,Comprobado,Unidades incompatibles con catálogo,Confirmar unidad de venta
+descuentos_no_numericos,Descuento_Pct,Descuento presente pero no numérico,0,2040,0.0,Comprobado,Cálculo de descuento imposible,Revisar formato
+descuentos_fuera_rango,Descuento_Pct,"Fuera del intervalo [0,1], bajo escala fraccional",0,2040,0.0,Control bajo hipótesis de escala,Ingresos mal calculados,Confirmar escala antes de corregir
+montos_no_interpretables,Monto_Total_USD,Total no numérico,0,2040,0.0,Comprobado,Ingresos no calculables,Consultar fuente
+montos_negativos,Monto_Total_USD,Monto registrado negativo,27,2040,1.3235,Comprobado; significado pendiente,Impacta ingresos netos,Validar si corresponde a devolución o error
+montos_discrepantes,"Precio_Unitario, Cantidad, Descuento_Pct, Monto_Total_USD",|total - precio × cantidad × (1-descuento)| > USD 0.01; sin redondeo intermedio,0,1940,0.0,Resultado bajo hipótesis de fórmula,Posible inconsistencia de facturación,"Confirmar fórmula, impuestos, cargos y redondeo"
+montos_no_evaluables,"Precio, cantidad, descuento y total",Faltan operandos válidos para comprobar la fórmula,100,2040,4.902,Comprobado,Cobertura incompleta de la conciliación,Investigar faltantes; no asumir descuento cero
+espacios_extremos,"ID_Transaccion, Fecha, ID_Cliente, Categoria, Producto, Precio_Unitario, Metodo_Pago, Canal_Venta, Estado_Pedido",Espacios al principio o final de textos,0,2040,0.0,Comprobado,Fragmentación de grupos,Normalizar solo tras confirmar
+variantes_categoricas,"Categoria, Producto, Metodo_Pago, Canal_Venta, Estado_Pedido",Etiquetas distintas que coinciden al quitar espacios y normalizar mayúsculas,0,2040,0.0,Comprobado,Segmentación artificial,Acordar catálogo normalizado
+producto_multicategoria,"Producto, Categoria",Filas de productos con más de una categoría no nula,0,2040,0.0,Comprobado,Atribución ambigua de ventas,Validar catálogo; la correspondencia observada no garantiza una regla permanente

@@ -1,4 +1,4 @@
-# Entorno inicial: Windows x64, Python 3.14.5
+# Entorno Windows x64, Python 3.14.5
 # Dependencias directas y transitivas instaladas.
 altair==6.3.0
 anyio==4.16.0
@@ -87,6 +87,7 @@ pycparser==3.12
 pydeck==0.9.3
 Pygments==2.21.0
 pyparsing==3.3.3
+pypdf==7.2.0
 pytest==9.2.0
 python-dateutil==4.0.0
 python-json-logger==4.2.0
