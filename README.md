@@ -12,10 +12,13 @@ devoluciones y proponer estrategias para maximizar los ingresos netos.
 
 ## Estado del proyecto
 
-Etapa 2: ingesta y auditoría inicial implementadas sobre el dataset oficial.
-Se validan estructura y UTF-8 y se documentan anomalías sin eliminar duplicados,
-imputar nulos ni transformar permanentemente los datos. La preparación del Hito 1
-de la consigna queda pendiente. `app.py` sigue reservado para una etapa posterior.
+- **Hito 1 — completo.** Ingesta y auditoría (`01_ingesta_auditoria.ipynb`) y preparación
+  de datos (`02_preparacion_datos.ipynb`): deduplicación por clave primaria, imputación
+  justificada de nulos, normalización de strings, parseo de fechas, conversión de precios
+  y detección de outliers con IQR y Z-score. Dataset limpio en
+  `data/processed/ecommerce_retail_limpio.csv` y ficha técnica en `reports/ficha_tecnica_calidad.md`.
+- **Hito 2 — pendiente.** EDA, estadística descriptiva y diagnóstico.
+- **Hito 3 — pendiente.** Tablero en Streamlit (`app.py`), propuesta estratégica e informe final.
 
 ## Ejecutar la auditoría con el entorno existente
 
@@ -24,6 +27,7 @@ Desde la raíz del repositorio, donde está este README:
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m src.audit
+.\.venv\Scripts\python.exe -m src.cleaning
 .\.venv\Scripts\python.exe -m notebook
 ```
 
@@ -41,6 +45,11 @@ En Linux/macOS, utilizar `python` con el entorno ya activado.
 - `reports/auditoria_inicial.md` y `.csv`: resultados, matriz de controles e hipótesis.
 - `tests/test_ingestion.py`: carga, errores de archivo/estructura/codificación,
   independencia del directorio de ejecución e integridad del dataset.
+- `src/cleaning.py`: pipeline de preparación del Hito 1. Genera
+  `data/processed/ecommerce_retail_limpio.csv`, `reports/ficha_tecnica_calidad.md`,
+  `reports/registro_transformaciones.csv` y `reports/outliers_resumen.csv`.
+- `tests/test_cleaning.py`: unicidad de la clave, ausencia de nulos, tipos, coherencia
+  producto–categoría, conciliación de montos, marcado de negativos y outliers.
 
 La ejecución regenera únicamente los informes. El notebook comprueba el SHA-256
 del archivo antes y después y la igualdad del DataFrame original. Los conteos se
@@ -66,16 +75,16 @@ clickbuy-retail-analytics/
 │   │   └── .gitkeep
 │   └── processed/        # Datos derivados de futuros procesos
 │       └── .gitkeep
-├── notebooks/            # 01_ingesta_auditoria.ipynb (ejecutado)
+├── notebooks/            # 01_ingesta_auditoria.ipynb y 02_preparacion_datos.ipynb
 │   └── .gitkeep
-├── src/                  # ingestion.py y audit.py
+├── src/                  # ingestion.py, audit.py y cleaning.py
 │   └── .gitkeep
 ├── assets/
 │   └── graficos/          # Visualizaciones exportadas
 │       └── .gitkeep
-├── reports/              # Consigna, diccionario y auditoría (.md/.csv)
+├── reports/              # Consigna, diccionario, auditoría y ficha técnica (.md/.csv)
 │   └── .gitkeep
-├── tests/                # test_ingestion.py
+├── tests/                # test_ingestion.py y test_cleaning.py
 │   └── .gitkeep
 ├── .venv/                # Entorno local; excluido de Git
 ├── app.py
