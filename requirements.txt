@@ -1,0 +1,14 @@
+# Análisis de datos
+pandas==3.1.2
+numpy==2.5.5
+# Notebooks y kernel de Python
+jupyter==1.1.1
+ipykernel==7.4.0
+# Visualizaciones
+matplotlib==3.11.2
+seaborn==0.13.2
+plotly==7.2.0
+# Dashboard (implementación pendiente)
+streamlit==1.67.0
+# Pruebas para las próximas etapas
+pytest==9.2.0
