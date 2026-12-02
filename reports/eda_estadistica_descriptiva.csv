@@ -1,0 +1,7 @@
+,n,media,mediana,q1,q3,iqr,desvio_std,cv,asimetria,curtosis,minimo,maximo,lectura_asimetria
+Precio_Unitario,2000,205.4796,152.445,65.2,295.61,230.41,172.8852,0.8414,1.1614,0.3151,31.62,673.85,fuerte positiva (cola a la derecha)
+Cantidad,2000,1.5475,1.0,1.0,2.0,1.0,0.9835,0.6355,1.4198,2.5505,-1.0,5.0,fuerte positiva (cola a la derecha)
+Descuento_Pct,2000,0.0948,0.1,0.05,0.15,0.1,0.073,0.7709,0.0774,-1.3735,0.0,0.2,aprox. simétrica
+Monto_Bruto_USD,2000,313.8921,185.725,89.4475,418.435,328.9875,361.4617,1.1515,2.6441,10.8589,-637.58,3350.9,fuerte positiva (cola a la derecha)
+Descuento_USD,2000,29.2577,12.755,0.0,34.715,34.715,49.0744,1.6773,4.0588,27.6514,-126.41,670.18,fuerte positiva (cola a la derecha)
+Monto_Total_USD,2000,284.6343,169.065,80.575,379.775,299.2,329.1076,1.1562,2.61,10.332,-605.7,2943.27,fuerte positiva (cola a la derecha)

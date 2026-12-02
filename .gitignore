@@ -228,6 +228,10 @@ __marimo__/
 /data/processed/*
 !/data/processed/.gitkeep
 
+# Datasets del trabajo práctico incluidos en la entrega compartida
+!/data/raw/unidad6-grupo1-ecommerce-retail.csv
+!/data/processed/ecommerce_retail_limpio.csv
+
 # Secretos y archivos del sistema operativo
 .env.*
 !.env.example

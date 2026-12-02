@@ -1,0 +1,7 @@
+,Precio_Unitario,Cantidad,Descuento_Pct,Monto_Bruto_USD,Descuento_USD,Monto_Total_USD
+Precio_Unitario,1.0,-0.024,-0.058,0.694,0.44,0.697
+Cantidad,-0.024,1.0,0.047,0.546,0.426,0.537
+Descuento_Pct,-0.058,0.047,1.0,-0.018,0.453,-0.088
+Monto_Bruto_USD,0.694,0.546,-0.018,1.0,0.698,0.994
+Descuento_USD,0.44,0.426,0.453,0.698,1.0,0.617
+Monto_Total_USD,0.697,0.537,-0.088,0.994,0.617,1.0
