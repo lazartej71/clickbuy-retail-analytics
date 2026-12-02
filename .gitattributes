@@ -1,0 +1,6 @@
+# Texto consistente entre plataformas; datasets conservados byte por byte.
+* text=auto eol=lf
+/data/raw/unidad6-grupo1-ecommerce-retail.csv -text
+/data/processed/ecommerce_retail_limpio.csv -text
+*.pdf binary
+*.png binary

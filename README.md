@@ -4,6 +4,10 @@ Trabajo Práctico Integrador de **Introducción al Análisis de Datos**.
 
 **Integrantes:** Jorge Exequiel Lazarte y Juan Díaz.
 
+**Entrega compartida:** consultar [LEER_PRIMERO.md](LEER_PRIMERO.md) para localizar
+los documentos finales e instalar el proyecto. La rama de colaboración es `dev`;
+incluye el dataset oficial y el preparado, además del código y los informes.
+
 ## Objetivo
 
 Analizar el rendimiento comercial de un comercio electrónico, identificar patrones
@@ -20,7 +24,48 @@ devoluciones y proponer estrategias para maximizar los ingresos netos.
 - **Hito 2 — completo.** EDA en `03_eda.ipynb`: estadística univariada, histogramas con KDE,
   boxplots segmentados, scatter plots, correlación de Pearson con diagnóstico de causalidad y
   hallazgos de negocio en `reports/hallazgos_eda.md`. Gráficos en `assets/graficos/`.
-- **Hito 3 — pendiente.** Tablero en Streamlit (`app.py`), propuesta estratégica e informe final.
+- **Hito 3 — implementado para revisión.** Dashboard local en Streamlit (`app.py`),
+  propuesta estratégica, informe técnico y presentación PDF. Se distinguen montos
+  entregados positivos de operaciones negativas en revisión. Los criterios comerciales
+  y la interpretación contable quedan sujetos a validación; no se afirma ingreso neto definitivo.
+
+## Ejecutar el dashboard y generar la entrega del Hito 3
+
+Con el entorno existente, desde la raíz del repositorio:
+
+```powershell
+# Solo si falta el CSV preparado o cambió la fuente:
+.\.venv\Scripts\python.exe -m src.cleaning
+# Informe técnico, propuesta y presentación con datos del dataset completo:
+.\.venv\Scripts\python.exe -m src.hito3
+# Tablero local:
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+Abrir `http://localhost:8501`. Detener el servidor con Ctrl+C. En Linux/macOS,
+usar `python` con el entorno activo. No se requiere un servicio externo ni publicar datos.
+
+El tablero ofrece filtros de fecha, categoría, canal, pago y estado; indicadores con
+definiciones, gráficos interactivos, tabla de revisión y descarga del subconjunto visible.
+Las tasas y tickets usan denominadores explícitos. Una selección vacía muestra un aviso.
+Los PDF siempre describen el dataset completo, no el filtro actual.
+
+- `src/dashboard.py`: filtros e indicadores comprobables, sin alterar datos.
+- `src/hito3.py`: generador reproducible de documentos con validación del dataset preparado.
+- `reports/informe_tecnico_final.pdf` y `.md`: informe formal y fuente editable.
+- `reports/propuesta_estrategica.md`: acciones propuestas y seguimiento.
+- `reports/presentacion_hito3.pdf`: siete diapositivas; GAT junto al número de la
+  tercera, al 50 % de su tamaño, según la consigna.
+- `reports/guion_presentacion.md`: secuencia de exposición y demo.
+- `reports/hito3_indicadores_estado.csv`: tabla de respaldo de los indicadores.
+- `tests/test_dashboard.py`: denominadores, filtros, ausencia de datos, conservación
+  de negativos, navegación con Streamlit AppTest y documentos PDF.
+
+**Criterio comercial:** el KPI principal es monto de pedidos entregados con cantidad
+positiva y monto no negativo. El escenario que suma negativos se muestra separado,
+sin asumir que sean reintegros confirmados. No se estima utilidad ni causalidad.
+Esta precisión reemplaza, para el Hito 3, la interpretación provisional de ingresos
+netos/reversiones del Hito 2. Los materiales de Juan se conservan para trazabilidad.
 
 ## Ejecutar la auditoría con el entorno existente
 
@@ -58,7 +103,8 @@ En Linux/macOS, utilizar `python` con el entorno ya activado.
   Requiere el dataset limpio (`python -m src.cleaning`).
 - `tests/test_eda.py`: cálculos estadísticos, separación de ingresos y hallazgos.
 
-La ejecución regenera únicamente los informes. El notebook comprueba el SHA-256
+La auditoría regenera sus informes; cleaning genera también el CSV preparado.
+El notebook de auditoría comprueba el SHA-256
 del archivo antes y después y la igualdad del DataFrame original. Los conteos se
 calculan sobre todas las filas, incluyendo duplicados; los controles pueden solaparse.
 Las pruebas negativas usan copias temporales del archivo oficial, no nuevas fuentes de análisis.
@@ -154,9 +200,9 @@ editor, seleccionar el intérprete de `.venv`. El dashboard aún no está dispon
 - Guardar las futuras transformaciones en `data/processed/`.
 - Extraer lógica reutilizable a `src/` y mantener los notebooks explicativos.
 - Documentar supuestos, procedimientos y resultados en español.
-- No versionar entornos virtuales, secretos ni archivos de datos por defecto.
-  Las carpetas de datos conservan sus `.gitkeep`; cualquier publicación de datos
-  requiere revisar previamente su contenido y autorización.
+- No versionar entornos virtuales ni secretos. Se incluyen los dos CSV del trabajo
+  práctico para reproducir la entrega compartida; otros archivos de datos se
+  excluyen por defecto y requieren revisión antes de publicarlos.
 - Actualizar las versiones y el archivo completo de dependencias de manera
   deliberada, comprobando compatibilidad con `python -m pip check`.
 - Mantener las pruebas de ingesta y auditoría en `tests/` y ampliarlas cuando
